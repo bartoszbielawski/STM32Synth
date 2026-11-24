@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Filtr wyjściowy PWM STM32 Chiptune</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="17" text-anchor="start" font-weight="700" fill="#111" >Filtr wyjściowy PWM — Butterworth 4. rzędu, −3 dB ≈ 20 kHz (fs = 48 kHz, nośna 96 kHz)</text>
+<text x="28" y="225" font-size="15" text-anchor="start" font-weight="700" fill="#111" >PA8</text>
+<text x="28" y="244" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >PWM 96 kHz</text>
+<polyline points="66,220 80,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80,220 95.0,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="135.0,220 150,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="95.0" y="212" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="115.0" y="206" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R1</text>
+<text x="115.0" y="246" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >4k7</text>
+<polyline points="150,220 190,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="170" cy="220" r="4" fill="#111"/>
+<polyline points="170,220 170,285.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="170,295.0 170,360" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="156,285.0 184,285.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="156,295.0 184,295.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="150" y="287.0" font-size="13" text-anchor="end" font-weight="600" fill="#111" >C1</text>
+<text x="150" y="304.0" font-size="13" text-anchor="end" font-weight="normal" fill="#111" >220p</text>
+<polyline points="170,360 170,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="158,368 182,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="163,373 177,373" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="168,378 172,378" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="190,220 205.0,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="245.0,220 260,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="205.0" y="212" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="225.0" y="206" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R2</text>
+<text x="225.0" y="246" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >5k6</text>
+<polyline points="260,220 300,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="280" cy="220" r="4" fill="#111"/>
+<polyline points="300,220 315.0,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="355.0,220 370,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="315.0" y="212" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="335.0" y="206" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R3</text>
+<text x="335.0" y="246" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >11k</text>
+<polyline points="370,220 440,220" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="390" cy="220" r="4" fill="#111"/>
+<polyline points="390,220 390,285.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="390,295.0 390,360" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="376,285.0 404,285.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="376,295.0 404,295.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="370" y="287.0" font-size="13" text-anchor="end" font-weight="600" fill="#111" >C3</text>
+<text x="370" y="304.0" font-size="13" text-anchor="end" font-weight="normal" fill="#111" >680p</text>
+<polyline points="390,360 390,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="378,368 402,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="383,373 397,373" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="388,378 392,378" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="440,200 440,280 520,240" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="450" y="226" font-size="16" text-anchor="start" font-weight="600" fill="#111" >+</text>
+<text x="450" y="266" font-size="18" text-anchor="start" font-weight="600" fill="#111" >−</text>
+<text x="468" y="245" font-size="12" text-anchor="start" font-weight="600" fill="#111" >U1A</text>
+<polyline points="520,240 550,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="550" cy="240" r="4" fill="#111"/>
+<polyline points="550,240 550,320 420,320 420,260 440,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,220 280,115 385,115" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="385,115 405.0,115" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="415.0,115 435,115" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="405.0,101 405.0,129" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="415.0,101 415.0,129" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="410.0" y="95" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >C2</text>
+<text x="410.0" y="147" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >820p</text>
+<polyline points="435,115 550,115 550,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="550,240 565.0,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="605.0,240 620,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="565.0" y="232" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="585.0" y="226" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R4</text>
+<text x="585.0" y="266" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >9k1</text>
+<polyline points="620,240 660,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="640" cy="240" r="4" fill="#111"/>
+<polyline points="660,240 675.0,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="715.0,240 730,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="675.0" y="232" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="695.0" y="226" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R5</text>
+<text x="695.0" y="266" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >9k1</text>
+<polyline points="730,240 800,240" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="750" cy="240" r="4" fill="#111"/>
+<polyline points="750,240 750,295.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="750,305.0 750,360" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="736,295.0 764,295.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="736,305.0 764,305.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="730" y="297.0" font-size="13" text-anchor="end" font-weight="600" fill="#111" >C5</text>
+<text x="730" y="314.0" font-size="13" text-anchor="end" font-weight="normal" fill="#111" >330p</text>
+<polyline points="750,360 750,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="738,368 762,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="743,373 757,373" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="748,378 752,378" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="800,220 800,300 880,260" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="810" y="246" font-size="16" text-anchor="start" font-weight="600" fill="#111" >+</text>
+<text x="810" y="286" font-size="18" text-anchor="start" font-weight="600" fill="#111" >−</text>
+<text x="828" y="265" font-size="12" text-anchor="start" font-weight="600" fill="#111" >U1B</text>
+<polyline points="880,260 910,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="910" cy="260" r="4" fill="#111"/>
+<polyline points="910,260 910,340 780,340 780,280 800,280" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="640,240 640,135 745,135" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="745,135 765.0,135" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="775.0,135 795,135" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="765.0,121 765.0,149" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="775.0,121 775.0,149" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="770.0" y="115" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >C4</text>
+<text x="770.0" y="167" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >2n2</text>
+<polyline points="795,135 910,135 910,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="910,260 945.0,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="955.0,260 990,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="945.0,246 945.0,274" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="955.0,246 955.0,274" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="950.0" y="240" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >C6</text>
+<text x="950.0" y="292" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >10µ</text>
+<polyline points="990,260 1020,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1026" cy="260" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="1040" y="254" font-size="15" text-anchor="start" font-weight="700" fill="#111" >OUT</text>
+<text x="1040" y="272" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >linia / PAM8403</text>
+<circle cx="1026" cy="330" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="1040" y="335" font-size="15" text-anchor="start" font-weight="700" fill="#111" >GND</text>
+<polyline points="1026,336 1026,360" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1026,360 1026,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1014,368 1038,368" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1019,373 1033,373" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1024,378 1028,378" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="420" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >Zasilanie U1: V+ = 5 V z pinu 5V Blue Pilla, V− = GND; tuż przy U1 100 nF ceramiczny + 10 µF.</text>
+<text x="24" y="440" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >U1 = TLV9062 / MCP6022 / OPA2350 (podwójny, rail-to-rail we/wy, GBW ≥ 10 MHz). C1–C5: C0G/NP0 5 %, rezystory 1 %.</text>
+<text x="24" y="460" font-size="13" text-anchor="start" font-weight="normal" fill="#555" >Składowa stała 1,65 V przechodzi przez filtr (wzmocnienie 1) i odcina ją dopiero C6. Wartości: tools/filter_calc.py.</text>
+</svg>

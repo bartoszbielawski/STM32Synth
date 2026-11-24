@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Filtr wyjściowy PWM STM32 Chiptune (pasywny)</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="17" text-anchor="start" font-weight="700" fill="#111" >Filtr wyjściowy PWM — pasywny RC 2. rzędu (wersja minimalna)</text>
+<text x="24" y="58" font-size="13" text-anchor="start" font-weight="normal" fill="#555" >Przy obciążeniu 10 kΩ: −3 dB ≈ 13,3 kHz, strata 6,5 dB, nośna 96 kHz −26 dB</text>
+<text x="28" y="175" font-size="15" text-anchor="start" font-weight="700" fill="#111" >PA8</text>
+<text x="28" y="194" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >PWM 96 kHz</text>
+<polyline points="66,170 90,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="90,170 105.0,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="145.0,170 160,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="105.0" y="162" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="125.0" y="156" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R1</text>
+<text x="125.0" y="196" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >1k</text>
+<polyline points="160,170 250,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="200" cy="170" r="4" fill="#111"/>
+<polyline points="200,170 200,225.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="200,235.0 200,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="186,225.0 214,225.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="186,235.0 214,235.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="220" y="227.0" font-size="13" text-anchor="start" font-weight="600" fill="#111" >C1</text>
+<text x="220" y="244.0" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >10n</text>
+<polyline points="200,290 200,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="188,298 212,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="193,303 207,303" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="198,308 202,308" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="250,170 265.0,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="305.0,170 320,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="265.0" y="162" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="285.0" y="156" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R2</text>
+<text x="285.0" y="196" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >10k</text>
+<polyline points="320,170 420,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="360" cy="170" r="4" fill="#111"/>
+<polyline points="360,170 360,225.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="360,235.0 360,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="346,225.0 374,225.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="346,235.0 374,235.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="380" y="227.0" font-size="13" text-anchor="start" font-weight="600" fill="#111" >C2</text>
+<text x="380" y="244.0" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >1n</text>
+<polyline points="360,290 360,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="348,298 372,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="353,303 367,303" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="358,308 362,308" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="420,170 455.0,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="465.0,170 500,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="455.0,156 455.0,184" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="465.0,156 465.0,184" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="460.0" y="150" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >C3</text>
+<text x="460.0" y="202" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >10µ</text>
+<polyline points="500,170 530,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="536" cy="170" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="550" y="164" font-size="15" text-anchor="start" font-weight="700" fill="#111" >OUT</text>
+<text x="550" y="182" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >linia / PAM8403 (L i R razem)</text>
+<circle cx="536" cy="240" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="550" y="245" font-size="15" text-anchor="start" font-weight="700" fill="#111" >GND</text>
+<polyline points="536,246 536,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="536,290 536,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="524,298 548,298" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="529,303 543,303" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="534,308 538,308" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="24" y="345" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >C3 usuwa składową stałą 1,65 V. Wyjście ma impedancję ~11 kΩ: podłącz je do wejścia</text>
+<text x="24" y="365" font-size="13" text-anchor="start" font-weight="normal" fill="#555" >o dużej impedancji (wzmacniacz, aktywny głośnik, wejście liniowe). Wartości: tools/filter_calc.py.</text>
+</svg>
