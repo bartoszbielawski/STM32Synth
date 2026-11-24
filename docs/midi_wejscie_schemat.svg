@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" width="900" height="530" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Wejście MIDI DIN STM32 Chiptune</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="17" text-anchor="start" font-weight="700" fill="#111" >Wejście MIDI DIN-5 — optoizolator 6N138 → PA10 (USART1 RX, 31 250 b/s)</text>
+<text x="24" y="58" font-size="13" text-anchor="start" font-weight="normal" fill="#555" >Pętla prądowa ~5 mA z nadajnika zapala diodę w U1; płytka jest galwanicznie odcięta od drugiego urządzenia.</text>
+<rect x="40" y="130" width="90" height="200" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="85" y="118" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >J1</text>
+<text x="85" y="350" font-size="12" text-anchor="middle" font-weight="normal" fill="#111" >DIN-5 (gniazdo)</text>
+<text x="85" y="366" font-size="12" text-anchor="middle" font-weight="normal" fill="#555" >MIDI IN</text>
+<text x="118" y="175" font-size="13" text-anchor="end" font-weight="600" fill="#111" >4</text>
+<text x="118" y="235" font-size="13" text-anchor="end" font-weight="600" fill="#111" >2</text>
+<text x="118" y="295" font-size="13" text-anchor="end" font-weight="600" fill="#111" >5</text>
+<polyline points="130,230 150,230" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="144,224 156,236" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="144,236 156,224" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="164" y="235" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >ekran, niepodłączony</text>
+<polyline points="130,170 150,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="150,170 165.0,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="205.0,170 220,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="165.0" y="162" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="185.0" y="156" font-size="13" text-anchor="middle" font-weight="600" fill="#111" >R1</text>
+<text x="185.0" y="196" font-size="13" text-anchor="middle" font-weight="normal" fill="#111" >220</text>
+<polyline points="220,170 400,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130,290 400,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="330" cy="170" r="4" fill="#111"/>
+<circle cx="330" cy="290" r="4" fill="#111"/>
+<polyline points="330,170 330,215.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="330,245.0 330,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="317,245.0 343,245.0 330,215.0" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="317,215.0 343,215.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="310" y="252.0" font-size="13" text-anchor="end" font-weight="600" fill="#111" >D1</text>
+<text x="310" y="268.0" font-size="13" text-anchor="end" font-weight="normal" fill="#111" >1N4148</text>
+<rect x="400" y="120" width="160" height="220" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="480.0" y="110" font-size="14" text-anchor="middle" font-weight="700" fill="#111" >U1  6N138</text>
+<polyline points="400,170 440,170" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400,290 440,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="440,170 440,215.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="440,245.0 440,290" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="427,215.0 453,215.0 440,245.0" fill="#fff" stroke="#111" stroke-width="2"/>
+<polyline points="427,245.0 453,245.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="462,220.0 488,220.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="488,216.0 496,220.0 488,224.0" fill="#111"/>
+<polyline points="462,240.0 488,240.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="488,236.0 496,240.0 488,244.0" fill="#111"/>
+<text x="392" y="164" font-size="12" text-anchor="end" font-weight="normal" fill="#111" >2</text>
+<text x="392" y="284" font-size="12" text-anchor="end" font-weight="normal" fill="#111" >3</text>
+<text x="406" y="188" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >A</text>
+<text x="406" y="282" font-size="11" text-anchor="start" font-weight="normal" fill="#555" >K</text>
+<text x="552" y="154" font-size="11" text-anchor="end" font-weight="normal" fill="#555" >VCC</text>
+<text x="568" y="144" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >8</text>
+<text x="552" y="204" font-size="11" text-anchor="end" font-weight="normal" fill="#555" >VB</text>
+<text x="568" y="194" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >7</text>
+<text x="552" y="254" font-size="11" text-anchor="end" font-weight="normal" fill="#555" >VO</text>
+<text x="568" y="244" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >6</text>
+<text x="552" y="314" font-size="11" text-anchor="end" font-weight="normal" fill="#555" >GND</text>
+<text x="568" y="304" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >5</text>
+<polyline points="560,150 610,150 610,96 680,96" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="610" cy="96" r="4" fill="#111"/>
+<polyline points="610,96 610,86" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="600,86 620,86" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="610" y="78" font-size="13" text-anchor="middle" font-weight="700" fill="#111" >+5 V</text>
+<polyline points="680,96 680,111.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="680,121.0 680,136" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="666,111.0 694,111.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="666,121.0 694,121.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="700" y="113.0" font-size="13" text-anchor="start" font-weight="600" fill="#111" >C1</text>
+<text x="700" y="130.0" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >100n</text>
+<polyline points="680,136 680,144" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="668,144 692,144" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="673,149 687,149" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="678,154 682,154" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,200 600,200" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="600,200 600,262" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="600,302 600,310" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="592" y="262" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="616" y="279" font-size="13" text-anchor="start" font-weight="600" fill="#111" >R3</text>
+<text x="616" y="296" font-size="13" text-anchor="start" font-weight="normal" fill="#111" >10k</text>
+<polyline points="560,310 600,310" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="600" cy="310" r="4" fill="#111"/>
+<polyline points="600,310 600,380" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="600,380 600,388" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="588,388 612,388" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="593,393 607,393" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="598,398 602,398" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,250 591,250" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 591,250 A 9 9 0 0 1 609,250" fill="none" stroke="#111" stroke-width="2"/>
+<polyline points="609,250 840,250" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="760" cy="250" r="4" fill="#111"/>
+<polyline points="760,150 760,180.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="760,220.0 760,250" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<rect x="752" y="180.0" width="16" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="744" y="197.0" font-size="13" text-anchor="end" font-weight="600" fill="#111" >R2</text>
+<text x="744" y="214.0" font-size="13" text-anchor="end" font-weight="normal" fill="#111" >1k</text>
+<polyline points="750,150 770,150" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="760" y="140" font-size="13" text-anchor="middle" font-weight="700" fill="#111" >+3,3 V</text>
+<circle cx="846" cy="250" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="846" y="236" font-size="15" text-anchor="middle" font-weight="700" fill="#111" >PA10</text>
+<text x="846" y="274" font-size="11" text-anchor="middle" font-weight="normal" fill="#555" >USART1 RX</text>
+<text x="24" y="425" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >U1 zasilaj z 5 V (pin 5V Blue Pilla, 6N138 działa od 4,5 V); C1 tuż przy pinie 8.</text>
+<text x="24" y="444" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >VO ma otwarty kolektor, więc R2 do 3,3 V daje poziomy bezpieczne dla PA10.</text>
+<text x="24" y="463" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >D1 chroni diodę LED U1 przy odwrotnej polaryzacji. R3 przyspiesza zbocza (można pominąć).</text>
+<text x="24" y="482" font-size="12" text-anchor="start" font-weight="normal" fill="#111" >Pin 2 gniazda MIDI IN zostaje wolny: ekran łączy się tylko po stronie nadajnika.</text>
+<text x="24" y="501" font-size="12" text-anchor="start" font-weight="normal" fill="#555" >Zamiennik U1: H11L1 (od 3 V, inne wyprowadzenia). Firmware: src/midi_din.c. Schemat: tools/midi_in_schematic.py.</text>
+</svg>

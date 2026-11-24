@@ -77,6 +77,8 @@ Poza MIDI płytka udostępnia przez USB wejście audio (USB Audio Class 1.0, bez
 
 Standardowy obwód wejściowy MIDI z optoizolatorem 6N138:
 
+![Schemat wejścia MIDI DIN](docs/midi_wejscie_schemat.svg)
+
 ```
 gniazdo DIN                                  6N138
   pin 4 ──[220Ω]──────────────┬───────── 2 (anoda diody LED)
@@ -90,6 +92,7 @@ gniazdo DIN                                  6N138
 ```
 
 - 6N138 zasilaj z 5 V, bo jest specyfikowany od 4,5 V. Wyjście ma otwarty kolektor, więc podciąganie do 3,3 V daje poprawne poziomy dla PA10. Zamiast niego można użyć H11L1, który działa już od 3 V; ma inny układ wyprowadzeń, więc sprawdź go w karcie katalogowej.
+- Kondensator 100 nF między pinami 8 i 5 (tuż przy 6N138) odsprzęga zasilanie optoizolatora.
 - Dioda 1N4148 chroni diodę LED optoizolatora przy odwrotnej polaryzacji.
 - Podciąganie 1 kΩ do 3,3 V jest zalecane. Firmware włącza też wewnętrzne (ok. 40 kΩ), ale przy samym nim zbocza są za wolne na 31 250 b/s.
 - PA10 to USART1 RX, ustawiony na 31 250 b/s, 8N1. Przerwanie UART ma najwyższy priorytet, więc liczenie dźwięku nie gubi bajtów.
@@ -268,6 +271,7 @@ Wszystkie skrypty działają przez ST-Link (SWD), bez wyjścia audio i bez USB.
 | `py tools\usb_audio_test.py` | wymaga USB: nagrywa z mikrofonu „STM32 Chiptune” i sprawdza dźwięk (4 sprawdzenia) |
 | `py tools\din_test.py` | test parsera wejścia MIDI DIN i sterowania odtwarzaczem; bajty wstrzykiwane przez SWD, bez samego UART (9 sprawdzeń) |
 | `py tools\filter_calc.py` | przelicza filtr wyjściowy (pasywny i aktywny, z tolerancjami) i zapisuje `docs\filtr_schemat.svg` oraz `docs\filtr_charakterystyka.svg` |
+| `py tools\midi_in_schematic.py` | rysuje schemat wejścia MIDI DIN do `docs\midi_wejscie_schemat.svg` |
 | `py tools\songs_render.py [nr...]` | nagrywa utwory z flasha (gra je odtwarzacz w firmware) do `songs\*.wav`; `--max 60` przycina każdy do 60 s; `--usb` nagrywa z mikrofonu USB w czasie rzeczywistym (kilka razy szybciej niż zrzut SWD; brzmienie to samo, ale kształt fali nie jest powtarzalny co do próbki, bo fazy oscylatorów zależą od wcześniejszego grania) |
 
 ## Budowa kodu
