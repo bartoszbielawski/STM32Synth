@@ -251,9 +251,9 @@ def main():
         ev.append(on(0.05 + k * 0.125, 9, (36, 42, 38, 42)[k % 4]))
     ev += [off(2.6, 0, n) for n in (60, 63, 67, 70)]
     s, fs, cpu = run("stress", ev, 9.0)
-    clipped = sum(1 for v in s if abs(v) >= 32767) / len(s)
+    clipped = sum(1 for v in s if abs(v) > cap.LIM_KNEE) / len(s)
     tail = [rms(seg(s, fs, t, t + 0.5)) for t in (3.0, 5.0, 7.0, 8.4)]
-    check("Wszystko naraz: przesterowanie", clipped < 0.05, f"{clipped * 100:.2f}% probek obcietych")
+    check("Wszystko naraz: przesterowanie", clipped < 0.05, f"{clipped * 100:.2f}% probek sciszonych przez limiter")
     check("Wszystko naraz: echo wygasa", tail[-1] < tail[0] / 4,
           "RMS ogona " + " -> ".join(f"{x:.0f}" for x in tail))
     check("Obciazenie CPU (8 glosow + filtr + efekty)", cpu < 70, f"{cpu:.1f}%")

@@ -160,7 +160,7 @@ SONGS = [
          fx=dict(echo=(70, 35, 30), chorus=(40, 25))),
     dict(name="invention1", file="invention1.mid", title="Bach: Inwencja nr 1 C-dur",
          split=None, speed=1.0,
-         chans={0: dict(prog=2, vol=100, rel=30), 2: dict(prog=1, vol=100, rel=30)},
+         chans={0: dict(prog=2, vol=78, rel=30), 2: dict(prog=1, vol=78, rel=30)},
          fx=dict(echo=(60, 30, 25), chorus=(35, 20))),
     dict(name="gymnopedie1", file="gymnopedie1.mid", title="Satie: Gymnopedie nr 1",
          split=None, speed=1.0,

@@ -25,6 +25,7 @@
 
 #define ISTR_EP_ID  0x000Fu
 #define ISTR_RESET  0x0400u
+#define ISTR_SUSP   0x0800u   // 3 ms ciszy na magistrali
 #define ISTR_CTR    0x8000u
 
 #define DADDR_EF    0x0080u
@@ -234,6 +235,22 @@ static void ep0_reply(const uint8_t *data, uint16_t len, uint16_t wlength)
     ep0_send_chunk();
 }
 
+// EP1: nastepny pakiet od komputera bedzie mial DATA0
+static void ep1_data0(void)
+{
+    if (U_EPR(1) & EP_DTOG_RX)
+        U_EPR(1) = (U_EPR(1) & EP_RW) | EP_CTR_RX | EP_CTR_TX | EP_DTOG_RX;
+}
+
+static uint8_t  ep1_paused;                     // kolejka MIDI pelna: EP1 odpowiada NAK
+static uint16_t usb_channels;                   // kanaly, na ktorych cos przyszlo z USB
+
+static void usb_release(void)
+{
+    mq_push_release(usb_channels);
+    usb_channels = 0;
+}
+
 static void ep1_configure(void)
 {
     BT_ADDR_TX(1)  = 0;
@@ -241,8 +258,8 @@ static void ep1_configure(void)
     BT_ADDR_RX(1)  = EP1_RX_BUF;
     BT_COUNT_RX(1) = RX_CNT_64;
     U_EPR(1) = EP_TYPE_BULK | 1u;               // adres 1; CTR kasowane, toggle bez zmian
-    if (U_EPR(1) & EP_DTOG_RX)                  // DATA0 po SET_CONFIGURATION
-        U_EPR(1) = (U_EPR(1) & EP_RW) | EP_CTR_RX | EP_CTR_TX | EP_DTOG_RX;
+    ep1_data0();                                // DATA0 po SET_CONFIGURATION
+    ep1_paused = 0;
     ep_set_tx(1, TX_DIS);
     ep_set_rx(1, RX_VALID);
 }
@@ -320,6 +337,10 @@ static void handle_setup(void)
             ep0_reply(0, 0, 0);
             return;
         case 0x01:                              // CLEAR_FEATURE
+            if (req_type == 0x02 && wvalue == 0 && windex == 0x01)
+                ep1_data0();                    // ENDPOINT_HALT: host tez wraca do DATA0
+            ep0_reply(0, 0, 0);
+            return;
         case 0x03:                              // SET_FEATURE
             ep0_reply(0, 0, 0);
             return;
@@ -346,6 +367,18 @@ static void ep0_in_done(void)
 // EP1: pakiety USB-MIDI
 // ---------------------------------------------------------------------------
 
+// Po odebraniu pakietu EP1 sam przechodzi w NAK. Pozwalamy na nastepny dopiero,
+// gdy w kolejce jest miejsce na caly pakiet (16 komunikatow) z zapasem na DIN;
+// komputer czeka wtedy z wysylaniem i zaden komunikat (np. note off) nie ginie.
+#define EP1_MIN_FREE 64u
+
+static void ep1_resume(void)
+{
+    ep1_paused = mq_free() < EP1_MIN_FREE;
+    if (!ep1_paused)
+        ep_set_rx(1, RX_VALID);
+}
+
 static void ep1_rx(void)
 {
     uint8_t  pkt[64];
@@ -354,15 +387,21 @@ static void ep1_rx(void)
         n = sizeof pkt;
     pma_read(EP1_RX_BUF, pkt, n);
     ep_clear_ctr_rx(1);
-    ep_set_rx(1, RX_VALID);
 
     for (uint16_t i = 0; i + 3 < n; i += 4) {
         uint8_t cin = pkt[i] & 0x0F;            // Code Index Number
-        if (cin >= 0x8 && cin <= 0xE)           // komunikaty kanalowe
-            mq_push(pkt[i + 1], pkt[i + 2], pkt[i + 3]);
-        else if ((cin == 0x2 || cin == 0x5 || cin == 0xF) && pkt[i + 1] >= 0xF0)
-            mq_push(pkt[i + 1], pkt[i + 2], 0); // Song Select, Start/Continue/Stop
+        uint8_t st  = pkt[i + 1];
+        if (cin >= 0x8 && cin <= 0xE) {         // komunikaty kanalowe
+            if (st < 0x80 || st >= 0xF0)
+                continue;                       // niezgodne z CIN
+            usb_channels |= (uint16_t)(1u << (st & 0x0F));
+            mq_push(st, pkt[i + 2], pkt[i + 3]);
+        } else if ((cin == 0x2 || cin == 0x5 || cin == 0xF) &&
+                   (st == 0xF3 || st == 0xFA || st == 0xFB || st == 0xFC)) {
+            mq_push(st, pkt[i + 2], 0);         // Song Select, Start/Continue/Stop
+        }
     }
+    ep1_resume();
 }
 
 // ---------------------------------------------------------------------------
@@ -479,6 +518,8 @@ static void bus_reset(void)
     ep_set_rx(0, RX_VALID);
     ep_set_tx(0, TX_NAK);
 
+    usb_release();                              // nuty sprzed resetu juz nie dostana note off
+    ep1_paused   = 0;
     audio_alt    = 0;                           // EP2 ustawiane przy SET_CONFIGURATION
     pending_addr = 0;
     cfg_value    = 0;
@@ -553,6 +594,21 @@ void usb_midi_init(void)
     // USB jest krotkie (kilka us), wiec audio prawie nie traci czasu.
     NVIC_SetPriority(USB_LP_CAN1_RX0_IRQn, 1);
     NVIC_EnableIRQ(USB_LP_CAN1_RX0_IRQn);
+}
+
+void usb_midi_poll(void)
+{
+    // Te same rejestry i zmienne co w przerwaniu USB. Blokujemy wszystkie przerwania
+    // (< 1 us), a nie samo USB: inaczej audio mogloby wejsc w srodek i zatrzymac
+    // obsluge SETUP na ~0.9 ms (patrz usb_midi_init).
+    __disable_irq();
+    if (U_ISTR & ISTR_SUSP) {                   // wyjecie kabla nie daje resetu, tylko cisze
+        U_ISTR = (uint16_t)~ISTR_SUSP;
+        usb_release();
+    }
+    if (ep1_paused)
+        ep1_resume();
+    __enable_irq();
 }
 
 int usb_midi_configured(void)

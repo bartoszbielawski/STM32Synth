@@ -65,7 +65,8 @@ typedef struct {
     uint8_t  porta_on;
     int16_t  bend;               // -8192..8191
     int16_t  last_note;          // dla portamento; -1 = brak
-    uint32_t gain;               // glosnosc kanalu (CC 7), Q16
+    uint8_t  vol, expr;          // CC 7 i CC 11
+    uint32_t gain;               // glosnosc kanalu z vol i expr, Q16
     int32_t  att_rate;           // przyrost obwiedni na probke
     int32_t  dec_coef, rel_coef; // Q30
     int32_t  sus_level;          // 0..ENV_MAX
@@ -111,7 +112,7 @@ static struct {
     // Echo
     uint8_t  echo_ph;
     uint16_t echo_w;
-    int32_t  echo_len, echo_len_target;   // w probkach echa (fs/4)
+    int32_t  echo_len, echo_len_target;   // w probkach echa (fs/ECHO_DECIM)
     int32_t  echo_fb;            // sprzezenie, Q16
     int32_t  echo_mix;           // 0..254 (/256)
     int32_t  echo_acc, echo_prev, echo_cur;
@@ -163,6 +164,21 @@ static inline int32_t sat16(int32_t x)
     return x > 32767 ? 32767 : x < -32768 ? -32768 : x;
 }
 
+// Lagodny limiter wyjscia: do LIM_KNEE (-2.5 dB) sygnal bez zmian, wyzej krzywa
+// y = 32767 - R^2 / (e + R), ktora ma w progu nachylenie 1 i nigdy nie dochodzi
+// do pelnej skali. Dzielenie tylko powyzej progu.
+#define LIM_KNEE 24576
+#define LIM_R    (32767 - LIM_KNEE)
+
+static inline int32_t soft_limit(int32_t x)
+{
+    int32_t a = x < 0 ? -x : x;
+    if (a <= LIM_KNEE)
+        return x;
+    a = 32767 - LIM_R * LIM_R / (a - LIM_KNEE + LIM_R);
+    return x < 0 ? -a : a;
+}
+
 static uint32_t rnd(void)
 {
     S.rng ^= S.rng << 13;
@@ -178,6 +194,12 @@ static void set_attack(channel_t *c, uint8_t cc)
     c->att_rate = (int32_t)(ENV_MAX / cc_to_samples(cc));
     if (c->att_rate < 1)
         c->att_rate = 1;
+}
+
+static void set_gain(channel_t *c)
+{
+    uint32_t g = (uint32_t)c->vol * c->vol * 65536u / 16129u;
+    c->gain = g * ((uint32_t)c->expr * c->expr) / 16129u;
 }
 
 static void set_program(channel_t *c, uint8_t prog)
@@ -212,7 +234,9 @@ static void channel_init(channel_t *c, unsigned idx)
     static const uint8_t prog[NCH] = { 0, 1, 3, 5, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     memset(c, 0, sizeof *c);
     set_program(c, prog[idx]);
-    c->gain      = 100u * 100u * 65536u / 16129u;
+    c->vol       = 100;
+    c->expr      = 127;
+    set_gain(c);
     set_attack(c, 0);
     c->dec_coef  = exp_coef(40);
     c->rel_coef  = exp_coef(30);
@@ -626,7 +650,8 @@ static void control_change(uint8_t ch, uint8_t cc, uint8_t val)
     case 1:                                    // kolo modulacji
     case 77: c->vib_depth = val; break;        // glebokosc vibrato
     case 5:  set_porta_time(c, val); break;
-    case 7:  c->gain = (uint32_t)val * val * 65536u / 16129u; break;
+    case 7:  c->vol  = val; set_gain(c); break;
+    case 11: c->expr = val; set_gain(c); break;            // ekspresja: dynamika w ramach CC 7
     case 12: c->pw_base = (uint16_t)(0x0800 + val * 0x0F00 / 16); break;  // ~3%..50%
     case 13: c->pw_lfo_depth = val; break;
     case 20: {                                 // tryb arpeggiatora
@@ -687,6 +712,8 @@ static void control_change(uint8_t ch, uint8_t cc, uint8_t val)
         c->bend = 0;
         c->vib_depth = 0;
         c->pw_lfo_depth = 0;
+        c->expr = 127;
+        set_gain(c);
         S.flt_lfo_depth = 0;
         control_change(ch, 64, 0);
         break;
@@ -932,7 +959,7 @@ static void render_block(int16_t *out, int n)
             x += (eo * S.echo_mix) >> 8;
         }
 
-        out[i] = (int16_t)sat16(x);
+        out[i] = (int16_t)soft_limit(x);
     }
     S.cho_d[0] = e0;
     S.cho_d[1] = e1;

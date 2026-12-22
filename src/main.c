@@ -99,6 +99,8 @@ int main(void)
         uint32_t now = millis();
 
         midi_din_poll_inject();                  // bajty MIDI wstrzykniete przez SWD (testy)
+        midi_din_poll();
+        usb_midi_poll();
 
         if (next < sizeof boot_tune / sizeof boot_tune[0] &&
             now - start >= boot_tune[next].at_ms) {

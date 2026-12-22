@@ -141,8 +141,8 @@ SECONDS = tf + BAR + 1.5
 if __name__ == "__main__":
     out = cap.ROOT / "showcase.wav"
     s, fs, cpu = cap.capture(ev, SECONDS, out)
-    clipped = sum(1 for v in s if abs(v) >= 32767) / len(s)
-    print(f"Probek obcietych: {clipped * 100:.2f}%")
+    clipped = sum(1 for v in s if abs(v) > cap.LIM_KNEE) / len(s)
+    print(f"Probek sciszonych przez limiter: {clipped * 100:.2f}%")
     if "--play" in sys.argv:
         import winsound
         winsound.PlaySound(str(out), winsound.SND_FILENAME)

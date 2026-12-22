@@ -3,7 +3,7 @@
 Polifoniczny syntezator chiptune na **STM32F103C8 (Blue Pill)**, widoczny w komputerze jako urządzenie **USB MIDI** (bez sterowników), z klasycznym wejściem **MIDI DIN** i odtwarzaczem utworów zapisanych we flashu. Napisany bare metal na CMSIS, bez HAL i Arduino.
 
 - 8 głosów wspólnych dla wszystkich kanałów, przydział z kradzieżą najcichszego / najstarszego
-- **wielobarwność:** każdy z 16 kanałów MIDI ma własne brzmienie (fala, ADSR, vibrato, wypełnienie, głośność, pitch bend, sustain)
+- **wielobarwność:** każdy z 16 kanałów MIDI ma własne brzmienie (fala, ADSR, vibrato, wypełnienie, głośność i ekspresja, pitch bend, sustain)
 - **perkusja na kanale 10:** stopa, werbel, klaskanie, hi-hat zamknięty i otwarty (z dławieniem), talerze, tomy, rimshot
 - **arpeggiator** w każdym kanale: w górę, w dół, góra-dół, losowo, 1–4 oktawy, 2–50 kroków/s (legato, jak w trackerach)
 - **portamento** (glide) w każdym kanale
@@ -13,6 +13,7 @@ Polifoniczny syntezator chiptune na **STM32F103C8 (Blue Pill)**, widoczny w komp
 - modulacja wypełnienia prostokąta (PWM sweep)
 - filtr rezonansowy state-variable (LP / BP / HP) za mikserem, z własnym LFO
 - **efekty:** bitcrusher (bity i próbkowanie), chorus (dwa zaczepy), echo lo-fi do 450 ms ze sprzężeniem
+- łagodny limiter na wyjściu zamiast twardego obcinania
 - wyjście: PWM 96 kHz na PA8 (750 poziomów, ~9,5 bitu), próbkowanie 48 000 Hz, DMA z buforem kołowym
 
 ## Podłączenie
@@ -97,7 +98,8 @@ gniazdo DIN                                  6N138
 - Podciąganie 1 kΩ do 3,3 V jest zalecane. Firmware włącza też wewnętrzne (ok. 40 kΩ), ale przy samym nim zbocza są za wolne na 31 250 b/s.
 - PA10 to USART1 RX, ustawiony na 31 250 b/s, 8N1. Przerwanie UART ma najwyższy priorytet, więc liczenie dźwięku nie gubi bajtów.
 - Parser obsługuje running status, komunikaty czasu rzeczywistego (zegar, active sensing) wtrącone w środek innych i pomija SysEx.
-- Komunikaty z DIN i z USB trafiają do tej samej kolejki, więc oba wejścia działają jednocześnie.
+- Komunikaty z DIN i z USB trafiają do tej samej kolejki, więc oba wejścia działają jednocześnie. Gdy kolejka się zapełnia, USB każe komputerowi zaczekać (NAK), więc komunikaty nie giną.
+- **Zerwane połączenie nie zostawia wiszących nut.** Jeśli nadajnik DIN wysyła Active Sensing i zamilknie na ponad 330 ms, jego nuty są zwalniane. Tak samo dzieje się z nutami z USB po wyjęciu kabla (gdy płytka ma inne zasilanie), uśpieniu komputera albo resecie magistrali. Nadajnik DIN bez Active Sensing nie daje się tak wykryć.
 - Wymagany kwarc 8 MHz na płytce. Bez niego dioda szybko miga i nic się nie dzieje.
 
 ## Budowanie i wgrywanie
@@ -134,7 +136,7 @@ py tools\capture.py --note 69 --program 3 --seconds 1
 - Druga gra pojedynczą nutę: `--note` to numer MIDI, `--program` to kształt fali 0–5.
 - Na koniec skrypt wypisuje szczyt sygnału i zmierzony koszt bloku w cyklach CPU.
 
-Jak to działa: skrypt wpisuje zdarzenia MIDI do struktury `cap` w RAM ([src/capture.c](src/capture.c)). Przerwanie audio renderuje fragmenty po 2048 próbek szybciej niż w czasie rzeczywistym, a skrypt je odczytuje. Czas jest liczony w blokach, więc wolny odczyt przez ST-Link nie gubi próbek. W czasie zrzutu wyjście PWM milczy, a MIDI z USB jest ignorowane.
+Jak to działa: skrypt wpisuje zdarzenia MIDI do struktury `cap` w RAM ([src/capture.c](src/capture.c)). Przerwanie audio renderuje fragmenty po 2048 próbek szybciej niż w czasie rzeczywistym, a skrypt je odczytuje. Czas jest liczony w blokach, więc wolny odczyt przez ST-Link nie gubi próbek. W czasie zrzutu wyjście PWM milczy, a MIDI z USB i DIN trafia do syntezatora między fragmentami, więc nie graj w tym czasie.
 
 Firmware ustawia `DBGMCU_CR_DBG_SLEEP`. Bez tego `__WFI()` wyłącza zegar HCLK i ST-Link nie może się połączyć z działającym programem. Jeśli kiedyś wgrasz program bez tej flagi, a ST-Link nie ma podłączonego pinu RESET: przełóż BOOT0 na 1, naciśnij RESET, wgraj, przełóż BOOT0 z powrotem na 0 i znowu naciśnij RESET.
 
@@ -154,6 +156,7 @@ Każdy z 16 kanałów ma własne brzmienie. Domyślne programy:
 | CC 1 (modulacja), CC 77 | głębokość vibrato (do ±½ półtonu) |
 | CC 5 | czas portamento (5 ms … 2 s na oktawę) |
 | CC 7 | głośność kanału |
+| CC 11 (ekspresja) | dynamika w ramach głośności kanału (127 = pełna, wartość po starcie) |
 | CC 12 | wypełnienie prostokąta (~3% … 50%) |
 | CC 13 | głębokość modulacji wypełnienia (PWM sweep, ~0,8 Hz) |
 | CC 20 | arpeggiator: 0–25 wyłączony, 26–51 w górę, 52–76 w dół, 77–102 góra-dół, 103–127 losowo |
@@ -164,7 +167,7 @@ Każdy z 16 kanałów ma własne brzmienie. Domyślne programy:
 | CC 70 | kształt fali gałką (6 stref, jak Program Change) |
 | CC 72 / 73 / 75 | czas release / attack / decay (1 ms … 4 s) |
 | CC 79 | poziom sustain |
-| CC 121 / 123 | Reset Controllers / All Notes Off (dla kanału) |
+| CC 121 / 123 | Reset Controllers (m.in. CC 11 wraca do 127) / All Notes Off (dla kanału) |
 | Pitch Bend | ±2 półtony |
 
 ### Parametry globalne (z dowolnego kanału)
@@ -216,6 +219,8 @@ Gdy arpeggiator jest włączony (CC 20), trzymane nuty kanału nie brzmią naraz
 - **Chorus:** dwa zaczepy opóźnienia 7 ± 3 ms, modulowane LFO w przeciwfazie, z interpolacją liniową. Bufor 512 próbek (1 KB).
 - **Echo:** bufor 3600 próbek (7 KB) próbkowany z częstotliwością fs/6 = 8 kHz, co daje do 450 ms. Przy zapisie liczona jest średnia z 6 próbek, więc każde odbicie jest trochę ciemniejsze, jak w analogowym delayu. Zmiana czasu (CC 85) przesuwa się płynnie, z charakterystycznym „ślizgiem” wysokości.
 
+Na końcu jest **limiter**: do −2,5 dB pełnej skali nie zmienia sygnału, a głośniejsze szczyty łagodnie ścisza, zamiast je obcinać.
+
 ## Filtr
 
 - **Typ:** state-variable (Chamberlin), jeden filtr na sumie wszystkich głosów, jak w SID. Daje naraz LP, BP i HP; tryb wybiera tylko, które wyjście jest używane.
@@ -258,10 +263,19 @@ Utwory zajmują 52 KB flasha, więc na płytce z prawdziwym 64 KB trzeba zostawi
 
 ## Testy i nagrania z płytki
 
-Wszystkie skrypty działają przez ST-Link (SWD), bez wyjścia audio i bez USB.
+Większość skryptów działa przez ST-Link (SWD), bez wyjścia audio i bez USB. Wyjątki: `usb_audio_test.py`, `songs_render.py --usb` i `stack_usage.py --usb` potrzebują USB, a `host_test.py`, `filter_calc.py`, `midi_in_schematic.py` i `midi2c.py` działają na samym komputerze.
+
+Testy efektów, filtra, parsera DIN i odtwarzacza można uruchomić bez płytki, na Linuksie albo w WSL z `gcc`. Nie obejmują USB, UART, DMA ani obciążenia CPU:
+
+```bash
+python3 tools/host_test.py
+```
+
+GitHub Actions przy każdym pushu uruchamia te testy, sprawdza zgodność `songs.c` z `midi2c.py` i buduje firmware.
 
 | Skrypt | Co robi |
 |---|---|
+| `python3 tools/host_test.py [unit din fx filter]` | testy na PC, bez płytki; `--peaks` podaje szczyty utworów |
 | `py tools\capture.py` | nagrywa melodię demo albo pojedynczą nutę do `capture.wav` |
 | `py tools\filter_test.py` | testy filtra (22 sprawdzenia) |
 | `py tools\fx_test.py` | testy wielobarwności, perkusji, arpeggiatora, portamento, bitcrushera, chorusa, echa i wszystkiego naraz (24 sprawdzenia) |
@@ -269,8 +283,8 @@ Wszystkie skrypty działają przez ST-Link (SWD), bez wyjścia audio i bez USB.
 | `py tools\showcase.py --play` | renderuje 30-sekundowy utwór pokazowy do `showcase.wav` i go odtwarza |
 | `py tools\demos.py [nazwa...]` | demka z klasyki do `demos\*.wav`: `grieg`, `toccata`, `elise`, `canon`, `bumblebee` (`--list` wypisuje opisy) |
 | `py tools\usb_audio_test.py` | wymaga USB: nagrywa z mikrofonu „STM32 Chiptune” i sprawdza dźwięk (4 sprawdzenia) |
-| `py tools\din_test.py` | test parsera wejścia MIDI DIN i sterowania odtwarzaczem; bajty wstrzykiwane przez SWD, bez samego UART (9 sprawdzeń) |
-| `py tools\filter_calc.py` | przelicza filtr wyjściowy (pasywny i aktywny, z tolerancjami) i zapisuje `docs\filtr_schemat.svg` oraz `docs\filtr_charakterystyka.svg` |
+| `py tools\din_test.py` | test parsera wejścia MIDI DIN i sterowania odtwarzaczem; bajty wstrzykiwane przez SWD, bez samego UART (10 sprawdzeń) |
+| `py tools\filter_calc.py` | przelicza filtr wyjściowy (pasywny i aktywny, z tolerancjami) i zapisuje `docs\filtr_pasywny_schemat.svg`, `docs\filtr_schemat.svg` oraz `docs\filtr_charakterystyka.svg` |
 | `py tools\midi_in_schematic.py` | rysuje schemat wejścia MIDI DIN do `docs\midi_wejscie_schemat.svg` |
 | `py tools\songs_render.py [nr...]` | nagrywa utwory z flasha (gra je odtwarzacz w firmware) do `songs\*.wav`; `--max 60` przycina każdy do 60 s; `--usb` nagrywa z mikrofonu USB w czasie rzeczywistym (kilka razy szybciej niż zrzut SWD; brzmienie to samo, ale kształt fali nie jest powtarzalny co do próbki, bo fazy oscylatorów zależą od wcześniejszego grania) |
 
@@ -281,7 +295,7 @@ Wszystkie skrypty działają przez ST-Link (SWD), bez wyjścia audio i bez USB.
 | `src/synth.c` | silnik syntezatora: czyste C bez zależności sprzętowych |
 | `src/audio_out.c` | TIM1 (PWM, RCR=1) + DMA1 kanał 5, renderowanie w przerwaniach half/complete |
 | `src/usb_midi.c` | minimalny stos USB device: enumeracja EP0, bulk OUT EP1 z pakietami USB-MIDI, izochroniczny EP2 IN ze strumieniem audio |
-| `src/midi_queue.c` | kolejka komunikatów USB → przerwanie audio (stan syntezatora zmienia tylko jeden kontekst) |
+| `src/midi_queue.c` | kolejka komunikatów USB i DIN → przerwanie audio (stan syntezatora zmienia tylko jeden kontekst) |
 | `src/player.c` | odtwarzacz utworów z flasha i rozdział wejścia MIDI (systemowe do odtwarzacza, reszta do syntezatora) |
 | `src/songs.c` | utwory, wygenerowane przez `tools/midi2c.py` |
 | `src/midi_din.c` | wejście MIDI DIN: USART1 RX na PA10 i parser strumienia bajtów |
@@ -289,9 +303,9 @@ Wszystkie skrypty działają przez ST-Link (SWD), bez wyjścia audio i bez USB.
 
 Priorytety przerwań: UART MIDI (0) > USB (1) > DMA audio i SysTick (2). USB musi być wyżej niż audio: przerwanie audio trwa do ~0,9 ms, a gdy obsługa EP0 na nie czekała, kolejny pakiet SETUP od hosta ginął i w ok. 10–20% enumeracji Windows pomijał numer seryjny albo zgłaszał dla mikrofonu błąd 10. Obsługa USB trwa kilka µs, więc audio prawie nie traci czasu (zmierzone: bez trzasków i niedoborów).
 
-Obciążenie CPU: zmienne `audio_cycles_last` i `audio_cycles_max` (cykle na blok 64 próbek) można podejrzeć w debuggerze. Budżet to 96 000 cykli na blok (1,33 ms). Zmierzone przy 48 kHz: 59–65% przy 8 głosach z filtrem i wszystkimi efektami, 60–62% w utworach z flasha, a w czasie rzeczywistym z równoczesnym nagrywaniem przez USB najwyżej 68%.
+Obciążenie CPU: zmienne `audio_cycles_last` i `audio_cycles_max` (cykle na blok 64 próbek) można podejrzeć w debuggerze. Budżet to 96 000 cykli na blok (1,33 ms). Zmierzone przy 48 kHz: 59–65% przy 8 głosach z filtrem i wszystkimi efektami, 60–62% w utworach z flasha, a w czasie rzeczywistym z równoczesnym nagrywaniem przez USB najwyżej 68%. Pomiary są sprzed dodania limitera.
 
-Pamięć (statycznie): 16 904 B z 20 480 B RAM (83%; kolejka audio USB zajmuje 1 KB), 69,0 KB ze 128 KB flasha (53%, z tego 53 KB to utwory). Stos w najgorszym zmierzonym przypadku zajmuje 668 B, a nigdy nieużyte pozostaje 2,9 KB. Najwięcej zajmują bufor echa (7 KB), bufor zrzutu SWD (4,2 KB, tylko do testów), stan syntezatora z 16 kanałami (2,5 KB) i bufor chorusa (1 KB).
+Pamięć (statycznie): 16 976 B z 20 480 B RAM (83%; kolejka audio USB zajmuje 1 KB), 69,6 KB ze 128 KB flasha (53%, z tego 53 KB to utwory). Stos w najgorszym zmierzonym przypadku zajmuje 668 B, a nigdy nieużyte pozostaje 2,9 KB. Najwięcej zajmują bufor echa (7 KB), bufor zrzutu SWD (4,2 KB, tylko do testów), stan syntezatora z 16 kanałami (2,5 KB) i bufor chorusa (1 KB).
 
 ## Uwagi
 
@@ -302,5 +316,13 @@ Pamięć (statycznie): 16 904 B z 20 480 B RAM (83%; kolejka audio USB zajmuje 1
 
 ## Możliwe rozszerzenia
 
+- nowe kształty fali dla wolnych kanałów 7–16 (szum metaliczny, trójkąt NES, fale SID, sinus, fale OPL, tablice falowe jak w Game Boyu); szczegóły i kolejność prac w [docs/plan_ksztalty_fali.md](docs/plan_ksztalty_fali.md)
 - obwiednia filtra (osobny filtr w każdym głosie)
 - kompresja utworów we flashu (np. krótsze kodowanie note off), żeby zmieściło się ich więcej
+
+## Licencja
+
+Kod i dokumentacja są na licencji [MIT](LICENSE). Nie obejmuje ona utworów z Mutopia Project (`midi/` i dane w `src/songs.c`):
+
+- J. S. Bach, Inwencja nr 1 (`midi/invention1.mid` i `song_invention1`): [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), z pliku wzięto same nuty i zmieniono brzmienie,
+- pozostałe utwory: domena publiczna.

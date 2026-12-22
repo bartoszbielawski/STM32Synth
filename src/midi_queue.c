@@ -36,6 +36,17 @@ void mq_push(uint8_t status, uint8_t d1, uint8_t d2)
     irq_restore(p);
 }
 
+void mq_push_release(uint16_t channels)
+{
+    if (channels)
+        mq_push(MQ_RELEASE, (uint8_t)channels, (uint8_t)(channels >> 8));
+}
+
+unsigned mq_free(void)
+{
+    return MQ_SIZE - (head - tail);
+}
+
 int mq_pop(midi_msg_t *m)
 {
     uint32_t t = tail;

@@ -94,7 +94,7 @@ if __name__ == "__main__":
         else:
             ev = [(0.0, 0xF3, n, 0), (0.0, 0xFA, 0, 0)]
             samples, fs, cpu = cap.capture(ev, sec, out)
-        clipped = sum(1 for v in samples if abs(v) >= 32767) / len(samples)
-        print(f"Probek obcietych: {clipped * 100:.3f}%\n", flush=True)
+        clipped = sum(1 for v in samples if abs(v) > cap.LIM_KNEE) / len(samples)
+        print(f"Probek sciszonych przez limiter: {clipped * 100:.3f}%\n", flush=True)
         if usb:
             time.sleep(1.0)                       # przerwa miedzy utworami

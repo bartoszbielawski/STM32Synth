@@ -11,6 +11,10 @@ void midi_din_init(void);
 // naraz (normalnie z przerwania USART1).
 void midi_din_byte(uint8_t b);
 
+// Z petli glownej: gdy nadajnik wysylal Active Sensing (FE) i zamilkl na ponad
+// 330 ms (np. wyjety kabel), zwalnia nuty zagrane przez DIN.
+void midi_din_poll(void);
+
 // Wstrzykiwanie bajtow przez SWD (testy bez sprzetu): zapisz bajty do buf,
 // potem len; petla glowna przepuszcza je przez parser i zeruje len.
 typedef struct {

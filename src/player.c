@@ -1,4 +1,5 @@
 #include "player.h"
+#include "midi_queue.h"
 #include "songs.h"
 #include "synth.h"
 
@@ -69,6 +70,13 @@ void midi_in(uint8_t status, uint8_t d1, uint8_t d2)
         return;
     }
     switch (status) {
+    case MQ_RELEASE:                              // zrodlo MIDI zniknelo (kabel, USB)
+        for (uint8_t ch = 0; ch < 16; ch++)
+            if (((d1 | (unsigned)d2 << 8) >> ch) & 1u) {
+                synth_midi(0xB0 | ch, 64, 0);
+                synth_midi(0xB0 | ch, 123, 0);
+            }
+        break;
     case 0xF3:                                    // Song Select
         if (d1 < songs_count)
             player_song = d1;

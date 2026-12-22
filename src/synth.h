@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 // Silnik syntezatora: czyste C bez zaleznosci od sprzetu, wiec mozna go
-// tez skompilowac na PC (tools/render_wav.c).
+// tez skompilowac na PC (tools/host_test.py uruchamia tak testy bez plytki).
 
 #define SYNTH_VOICES 8    // polifonia (wspolna dla wszystkich 16 kanalow MIDI)
 #define SYNTH_BLOCK  64   // probek na blok; parametry sterujace liczone raz na blok

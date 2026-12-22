@@ -8,6 +8,10 @@
 void usb_midi_init(void);
 int  usb_midi_configured(void);
 
+// Z petli glownej: wznawia odbior MIDI wstrzymany przy pelnej kolejce i zwalnia
+// nuty z USB, gdy magistrala zamilkla (wyjety kabel, uspiony komputer).
+void usb_midi_poll(void);
+
 // To samo urzadzenie ma tez wejscie audio (USB Audio Class 1.0, mono 16 bit,
 // 48000 Hz), widoczne jako mikrofon "STM32 Chiptune". Przerwanie audio
 // dokleja tu kazdy wyrenderowany blok; gdy komputer nie nagrywa, nic sie nie dzieje.

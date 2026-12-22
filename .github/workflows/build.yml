@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testy syntezatora, odtwarzacza i parsera DIN na PC
+        run: python3 tools/host_test.py
+      - name: songs.c zgodne z midi2c.py
+        run: |
+          python3 tools/midi2c.py
+          git diff --exit-code src/songs.c
+
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio==6.1.19
+      - run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            .pio/build/bluepill/firmware.bin
+            .pio/build/bluepill/firmware.elf

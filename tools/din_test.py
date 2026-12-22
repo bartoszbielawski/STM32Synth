@@ -6,7 +6,8 @@
 Bajty MIDI sa wstrzykiwane przez SWD do struktury din_inject i przechodza
 przez ten sam parser co bajty z USART1 (sam UART nie jest tu testowany).
 Sprawdzane: running status, komunikat czasu rzeczywistego w srodku innego,
-pomijanie SysEx, Song Select + Start / Stop / Continue.
+pomijanie SysEx, Song Select + Start / Stop / Continue, zwolnienie nut po
+zaniku Active Sensing.
 """
 
 import math
@@ -23,15 +24,16 @@ SCRIPT = {
     2: [0xC0, 0x03,                          # program: trojkat
         0xF0, 0x7E, 0x7F, 0x09, 0x01, 0xF7,  # SysEx (GM on) - ma byc pominiety
         0x90, 0x45, 0x64,                    # A4
-        0xFE,                                # active sensing miedzy komunikatami
         0x49, 0x64,                          # C#5 na running status
         0x4C, 0xF8, 0x64],                   # E5, zegar MIDI w srodku komunikatu
     16: [0x80, 0x45, 0x00, 0x49, 0x00, 0x4C, 0x00],   # note off x3, running status
     50: [0xF3, 0x01, 0xFA],                  # Song Select 1 (Inwencja) + Start
     80: [0xFC],                              # Stop
     105: [0xFB],                             # Continue
+    178: [0xFC],                             # Stop
+    190: [0x90, 0x45, 0x64, 0xFE],           # A4 i Active Sensing, potem cisza = wyjety kabel
 }
-SECONDS = 7.5
+SECONDS = 10.0
 
 
 def goertzel(x, fs, f):
@@ -63,8 +65,8 @@ def main():
     out = cap.ROOT / ".pio" / "din_test.wav"
     s, fs, _ = cap.capture([], SECONDS, out, on_chunk)
 
-    def win(t0, t1):
-        return s[int(t0 * fs):int(t1 * fs)]
+    def win(c0, c1):                         # okno w numerach porcji, jak w SCRIPT
+        return s[c0 * 2048:c1 * 2048]
 
     results = []
 
@@ -72,7 +74,7 @@ def main():
         results.append(ok)
         print(f"[{'OK ' if ok else 'BLAD'}] {name}: {detail}")
 
-    chord = win(0.35, 0.80)
+    chord = win(6, 14)
     mags = {f: goertzel(chord, fs, f) for f in (440.0, 554.37, 659.26, 493.88, 587.33)}
     ref = max(mags[493.88], mags[587.33])
     for f, name in ((440.0, "A4"), (554.37, "C#5 (running status)"),
@@ -80,14 +82,18 @@ def main():
         check(f"Akord: {name}", mags[f] > 8 * ref,
               f"{mags[f]:.0f} wobec {ref:.0f} poza akordem")
     check("SysEx pominiety, akord gra", rms(chord) > 1000, f"RMS {rms(chord):.0f}")
-    quiet = rms(win(2.3, 2.85))
+    quiet = rms(win(39, 49))
     check("Note off na running status", quiet < 50, f"RMS {quiet:.0f}")
-    play = rms(win(3.4, 4.5))
+    play = rms(win(58, 77))
     check("Song Select + Start", play > 1000, f"RMS {play:.0f}")
-    stop = rms(win(5.6, 6.05))
+    stop = rms(win(96, 104))
     check("Stop wycisza", stop < 50, f"RMS {stop:.0f}")
-    cont = rms(win(6.7, 7.4))
+    cont = rms(win(115, 127))
     check("Continue wznawia", cont > 1000, f"RMS {cont:.0f}")
+    held = rms(win(191, 195))
+    lost = rms(win(220, 232))
+    check("Active Sensing: nuta gra, potem cichnie bez note off", held > 500 and lost < 50,
+          f"RMS {held:.0f} -> {lost:.0f}")
     check("Wszystkie paczki przyjete", sent["n"] == len(SCRIPT), f"{sent['n']}/{len(SCRIPT)}")
 
     print(f"{sum(results)}/{len(results)} testow OK. Plik: {out}")

@@ -146,10 +146,10 @@ def main():
                          [cc(16, mode), cc(74, 64), cc(71, 127), cc(14, 127), cc(15, 127)],
                          seconds=1.5, notes=(36, 43, 48, 55, 60, 72))
         worst_cpu = max(worst_cpu, cpu)
-        clipped = sum(1 for v in s if abs(v) >= 32767) / len(s)
+        clipped = sum(1 for v in s if abs(v) > cap.LIM_KNEE) / len(s)
         tail = s[int(1.5 * fs) + int(0.35 * fs):]
         tail_peak = max(abs(v) for v in tail)
-        check(f"Stabilnosc {name}: przesterowanie", clipped < 0.05, f"{clipped * 100:.2f}% probek obcietych")
+        check(f"Stabilnosc {name}: przesterowanie", clipped < 0.05, f"{clipped * 100:.2f}% probek sciszonych przez limiter")
         check(f"Stabilnosc {name}: wygasa", tail_peak < 200, f"szczyt po zwolnieniu klawiszy: {tail_peak}")
     check("Obciazenie CPU", worst_cpu < 55, f"{worst_cpu:.1f}% (6 glosow + filtr)")
 

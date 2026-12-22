@@ -355,5 +355,5 @@ if __name__ == "__main__":
         print(f"== {name}: {DEMOS[name].__doc__}")
         song, seconds = DEMOS[name]()
         samples, fs, cpu = cap.capture(song.ev, seconds, out_dir / f"{name}.wav")
-        clipped = sum(1 for v in samples if abs(v) >= 32767) / len(samples)
-        print(f"Probek obcietych: {clipped * 100:.3f}%\n")
+        clipped = sum(1 for v in samples if abs(v) > cap.LIM_KNEE) / len(samples)
+        print(f"Probek sciszonych przez limiter: {clipped * 100:.3f}%\n")

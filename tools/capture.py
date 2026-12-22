@@ -37,6 +37,7 @@ OFF_NEVENTS, OFF_CYCLES, OFF_EV, OFF_BUF = 32, 36, 40, 168
 CAP_MAGIC = 0x54504143
 CAP_MAX_EVENTS = 32
 CPU_HZ = 72_000_000
+LIM_KNEE = 24576               # prog limitera wyjscia (src/synth.c)
 
 
 def find_symbol(elf, name):
